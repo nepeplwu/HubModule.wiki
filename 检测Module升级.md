@@ -69,4 +69,4 @@ outputs除rcnn_head_feature_maps（BBoxHead._get_output() 中的 head_feat）之
   * 提供`classification`接口用于做预测，`context`接口用于获取计算图和输入输出
   * context返回的output里面，包含了所有关键的conv和池化层的输出结果（所谓的关键，指的是该层可能被用于作为后续其他网络的输入）
 
-[ModuleV2编写教程]()
+[ModuleV2编写教程](https://github.com/nepeplwu/HubModule/wiki/ModuleV2%E5%88%9B%E5%BB%BA%E6%B5%81%E7%A8%8B)
