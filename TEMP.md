@@ -39,7 +39,7 @@ hub run senta_test --input_text 这部电影太差劲了
 
 |文件名|用途|
 |-|-|
-|__init__.py|空文件|
+|\_\_init\_\_.py|空文件|
 |module.py|主模块，提供Module的实现代码|
 |processor.py|辅助模块，提供词表加载的方法|
 |vocab.list|存放词表|
@@ -66,6 +66,7 @@ def load_vocab(vocab_path):
 第一步中创建的`module.py`文件为Module的入口代码所在，PaddleHub会自动加载该模块。
 
 #### step 3_1. 引入必要的头文件
+当引用Module中模块时，需要输入全路径，如senta_test.processor
 ```python
 import argparse
 import os
