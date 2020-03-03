@@ -120,7 +120,7 @@ def sentiment_classify(self, texts):
 def run_cmd(self, argvs):
     args = self.parser.parse_args(argvs)
     texts = [args.input_text]
-     return self.sentiment_classify(texts)
+    return self.sentiment_classify(texts)
 ```
 #### step 3_6. 支持serving调用
 
