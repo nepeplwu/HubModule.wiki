@@ -148,7 +148,11 @@ TODO
 
 ## 测试步骤
 
+完成Module编写后，我们可以通过以下方式测试该Module
+
 ### 调用方法1
+
+将Module安装到本机中，再通过Hub.Module(name=...)加载
 ```shell
 hub install senta_test
 ```
@@ -161,6 +165,8 @@ senta_test.check(texts=["这部电影太差劲了"])
 ```
 
 ### 调用方法2
+
+直接通过Hub.Module(directory=...)加载
 ```python
 import paddlehub as hub
 
@@ -169,6 +175,11 @@ senta_test.check(texts=["这部电影太差劲了"])
 ```
 
 ### 调用方法3
+将senta_test作为路径加到环境变量中，直接加载SentaTest对象
+```shell
+export PYTHONPATH=senta_test:$PYTHONPATH
+```
+
 ```python
 from senta_test.module import SentaTest
 
@@ -176,6 +187,7 @@ SentaTest.check(texts=["这部电影太差劲了"])
 ```
 
 ### 调用方法4
+将Module安装到本机中，再通过hub run运行
 ```shell
 hub install senta_test
 hub run senta_test --input_text "这部电影太差劲了"
