@@ -23,9 +23,13 @@ senta_test.sentiment_classify(texts=["这部电影太差劲了"])
 hub run senta_test --input_text 这部电影太差劲了
 ```
 
+<br/>
+
 ## 策略
 
-为了示例代码简单起见，我们使用一个非常简单的情感判断策略，当输入文本中带有`差劲`、`糟糕`时，则判断文本倾向为负向，否则为正向
+为了示例代码简单起见，我们使用一个非常简单的情感判断策略，当输入文本中带有词表中指定单词时，则判断文本倾向为负向，否则为正向
+
+<br/>
 
 ## Module创建
 
@@ -59,7 +63,7 @@ def load_vocab(vocab_path):
 
 ### step 3. 编写Module处理代码
 
-第一步中创建的`module.py`文件为Module的入口代码所在，文件中必须包含一个继承了hub.Module的类存在。PaddleHub会在调用时自动创建一个该类的对象。
+第一步中创建的`module.py`文件为Module的入口代码所在，PaddleHub会自动加载该模块。
 
 #### step 3_1. 引入必要的头文件
 ```python
@@ -72,6 +76,7 @@ from paddlehub.module.module import runnable, moduleinfo
 from senta_test.processor import load_vocab
 ```
 #### step 3_2. 定义SentaTest类
+module.py中需要有一个继承了hub.Module的类存在，该类负责实现预测逻辑，并使用moduleinfo填写基本信息。当使用hub.Module(name="senta_test")加载Module时，PaddleHub会自动创建SentaTest的对象并返回。
 ```python
 @moduleinfo(
     name="senta_test",
@@ -85,6 +90,9 @@ class SentaTest(hub.Module):
     ...
 ```
 #### step 3_3. 执行必要的初始化
+执行类的初始化不能使用默认的__init__接口，而是应该重载实现_initialize接口
+
+对象默认内置了directory属性，可以直接获取到Module所在路径
 ```python
 def _initialize(self):
     # add arg parser
@@ -115,6 +123,9 @@ def sentiment_classify(self, texts):
     return results
 ```
 #### step 3_5. 支持命令行调用
+如果希望Module可以支持命令行调用，则需要提供一个经过runnable修饰的接口，接口负责解析传入数据并进行预测，将结果返回。
+
+如果不需要提供命令行预测功能，则可以不实现该接口，PaddleHub在用命令行执行时，会自动发现该Module不支持命令行方式，并给出提示。
 ```python
 @runnable
 def run_cmd(self, argvs):
@@ -132,6 +143,8 @@ TODO
 
 * [processor.py](./senta_test/module.py)
 
+<br/>
+
 ## 测试步骤
 
 ### 调用方法1
@@ -143,7 +156,7 @@ hub install senta_test
 import paddlehub as hub
 
 senta_test = hub.Module(name="senta_test")
-senta_test.check(texts=["这部电影一点都不好看"])
+senta_test.check(texts=["这部电影太差劲了"])
 ```
 
 ### 调用方法2
@@ -151,18 +164,18 @@ senta_test.check(texts=["这部电影一点都不好看"])
 import paddlehub as hub
 
 senta_test = hub.Module(directory="senta_test/")
-senta_test.check(texts=["这部电影一点都不好看"])
+senta_test.check(texts=["这部电影太差劲了"])
 ```
 
 ### 调用方法3
 ```python
 from senta_test.module import SentaTest
 
-SentaTest.check(texts=["这部电影一点都不好看"])
+SentaTest.check(texts=["这部电影太差劲了"])
 ```
 
 ### 调用方法4
 ```shell
 hub install senta_test
-hub run senta_test --input_text "这部电影一点都不好看"
+hub run senta_test --input_text "这部电影太差劲了"
 ```
