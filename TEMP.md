@@ -1,24 +1,56 @@
 # 如何编写一个PaddleHub Module
 
-假设我们准备编写一个用于做情感分析的PaddleHub Module，Module的名字叫做senta_test，版本为1.0.0
+## 模型基本信息
 
-## 编写步骤
+我们准备编写一个用于做情感分析的PaddleHub Module，Module的基本信息如下：
+```yaml
+name: senta_test
+version: 1.0.0
+summary: This is a PaddleHub Module. Just for test.
+author: anonymous
+author_email: 
+type: nlp/sentiment_analysis
+```
+
+Module存在一个接口sentiment_classify，用于接收传入文本，并给出文本的情感倾向（正面/负面），支持python接口调用和命令行调用。
+```python
+import paddlehub as hub
+
+senta_test = hub.Module(name="senta_test")
+senta_test.sentiment_classify(texts=["这部电影太差劲了"])
+```
+```cmd
+hub run senta_test --input_text 这部电影太差劲了
+```
+
+## 策略
+
+为了示例代码简单起见，我们使用一个非常简单的情感判断策略，当输入文本中带有`差劲`、`糟糕`时，则判断文本倾向为负向，否则为正向
+
+## Module创建
 
 ### step 1. 创建必要的目录与文件
 
-首先创建一个senta_test的目录，目录中存在`__init__.py`和`module.py`文件
+创建一个senta_test的目录，并在senta_test目录下分别创建`__init__.py`、`module.py`、`processor.py`、`vocab.list`，其中
+
+|文件名|用途|
+|-|-|
+|__init__.py|空文件|
+|module.py|主模块，提供Module的实现代码|
+|processor.py|辅助模块，提供词表加载的方法|
+|vocab.list|存放词表|
+
 ```cmd
 ➜  tree senta_test
 senta_test/
-├── assets
-│   └── word.dic
+├── vocab.list
 ├── __init__.py
 ├── module.py
 └── processor.py
 ```
-### step 2. 实现辅助模块
+### step 2. 实现辅助模块processor
 
-在processor。py中实现一个`load_vocab`接口用于读取词表
+在processor.py中实现一个`load_vocab`接口用于读取词表
 ```python
 def load_vocab(vocab_path):
     with open(vocab_path) as file:
@@ -44,10 +76,10 @@ from senta_test.processor import load_vocab
 @moduleinfo(
     name="senta_test",
     version="1.0.0",
-    type="nlp/senti",
     summary="This is a PaddleHub Module. Just for test.",
-    author="paddle",
-    author_email=""
+    author="anonymous",
+    author_email="",
+    type="nlp/sentiment_analysis",
 )
 class SentaTest(hub.Module):
     ...
@@ -65,7 +97,7 @@ def _initialize(self):
         '--input_text', type=str, default=None, help="text to predict")
         
     # load word dict
-    vocab_path = os.path.join(self.directory, "assets", "vocab.list")
+    vocab_path = os.path.join(self.directory, "vocab.list")
     self.vocab = load_vocab(vocab_path)
 ```
 #### step 3_4. 完善预测逻辑
