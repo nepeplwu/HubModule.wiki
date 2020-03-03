@@ -16,19 +16,31 @@ senta_test/
 ├── module.py
 └── processor.py
 ```
+### step 2. 实现辅助模块
 
-### step 2. 编写Module处理代码
-
-上一步中创建的module文件为Module的入口代码所在，文件中必须包含一个继承了hub.Module的类存在。PaddleHub会在调用时自动创建一个该类的对象。
+在processor。py中实现一个`load_vocab`接口用于读取词表
 ```python
-import paddlehub as hub
-from paddlehub.module.module import moduleinfo
-
 def load_vocab(vocab_path):
-    def load_vocab(vocab_path):
     with open(vocab_path) as file:
         return file.read().split()
+```
 
+### step 3. 编写Module处理代码
+
+第一步中创建的`module.py`文件为Module的入口代码所在，文件中必须包含一个继承了hub.Module的类存在。PaddleHub会在调用时自动创建一个该类的对象。
+
+#### step 3_1. 引入必要的头文件
+```python
+import argparse
+import os
+
+import paddlehub as hub
+from paddlehub.module.module import runnable, moduleinfo
+
+from senta_test.processor import load_vocab
+```
+#### step 3_2. 定义SentaTest类
+```python
 @moduleinfo(
     name="senta_test",
     version="1.0.0",
@@ -38,57 +50,55 @@ def load_vocab(vocab_path):
     author_email=""
 )
 class SentaTest(hub.Module):
-    def _initialize(self):
-        # load word dict
-        vocab_path = os.path.join(self.directory, "assets", "vocab.list")
-        self.vocab = load_vocab(vocab_path)
-
-    def sentiment_classify(self, texts):
-        results = []
-        for text in texts:
-            sentiment = "positive"
-            for word in self.vocab:
-                if word in text:
-                    sentiment = "negative"
-                    break
-            results.append({"text":text, "sentiment":sentiment})
-            
-        return results
-```
-
-### step 3. 支持命令行调用
-
-如果想要一个PaddleHub Module支持命令行调用，则需要在Module中增加一个解析命令行参数并执行命令的方法，方法使用`runnable`修饰器进行修饰
-
-```python
-import argparse
-import os
-
-from paddlehub.module.module import runnable
-...
-class SentaTest(hub.Module):
     ...
-    @runnable
-    def run_cmd(self, argvs):
-        # add arg parser
-        self.parser = argparse.ArgumentParser(
-            description="Run the senta_test module.",
-            prog='hub run senta_test',
-            usage='%(prog)s',
-            add_help=True)
-        self.parser.add_argument(
-            '--input_text', type=str, default=None, help="text to predict")
-
-        args = self.parser.parse_args(argvs)
-        texts = [args.input_text]
-        return self.sentiment_classify(texts)
 ```
-
-### step 4. 支持serving调用
+#### step 3_3. 执行必要的初始化
+```python
+def _initialize(self):
+    # add arg parser
+    self.parser = argparse.ArgumentParser(
+        description="Run the senta_test module.",
+        prog='hub run senta_test',
+        usage='%(prog)s',
+        add_help=True)
+    self.parser.add_argument(
+        '--input_text', type=str, default=None, help="text to predict")
+        
+    # load word dict
+    vocab_path = os.path.join(self.directory, "assets", "vocab.list")
+    self.vocab = load_vocab(vocab_path)
+```
+#### step 3_4. 完善预测逻辑
+```python
+def sentiment_classify(self, texts):
+    results = []
+    for text in texts:
+        sentiment = "positive"
+        for word in self.vocab:
+            if word in text:
+                sentiment = "negative"
+                break
+        results.append({"text":text, "sentiment":sentiment})
+            
+    return results
+```
+#### step 3_5. 支持命令行调用
+```python
+@runnable
+def run_cmd(self, argvs):
+    args = self.parser.parse_args(argvs)
+    texts = [args.input_text]
+     return self.sentiment_classify(texts)
+```
+#### step 3_6. 支持serving调用
 
 TODO
 
-### 
+### 完整代码
+
+* [module.py](./senta_test/module.py)
+
+* [processor.py](./senta_test/module.py)
 
 ## 测试步骤
 
