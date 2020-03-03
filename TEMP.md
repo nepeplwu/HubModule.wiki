@@ -35,7 +35,7 @@ hub run senta_test --input_text 这部电影太差劲了
 
 ### step 1. 创建必要的目录与文件
 
-创建一个senta_test的目录，并在senta_test目录下分别创建`__init__.py`、`module.py`、`processor.py`、`vocab.list`，其中
+创建一个senta_test的目录，并在senta_test目录下分别创建__init__.py、module.py、processor.py、vocab.list，其中
 
 |文件名|用途|
 |-|-|
@@ -54,7 +54,7 @@ senta_test/
 ```
 ### step 2. 实现辅助模块processor
 
-在processor.py中实现一个`load_vocab`接口用于读取词表
+在processor.py中实现一个load_vocab接口用于读取词表
 ```python
 def load_vocab(vocab_path):
     with open(vocab_path) as file:
@@ -63,10 +63,9 @@ def load_vocab(vocab_path):
 
 ### step 3. 编写Module处理代码
 
-第一步中创建的`module.py`文件为Module的入口代码所在，PaddleHub会自动加载该模块。
+module.py文件为Module的入口代码所在，我们需要在其中实现预测逻辑。
 
 #### step 3_1. 引入必要的头文件
-当引用Module中模块时，需要输入全路径，如senta_test.processor
 ```python
 import argparse
 import os
@@ -76,6 +75,7 @@ from paddlehub.module.module import runnable, moduleinfo
 
 from senta_test.processor import load_vocab
 ```
+`注意`：当引用Module中模块时，需要输入全路径，如senta_test.processor
 #### step 3_2. 定义SentaTest类
 module.py中需要有一个继承了hub.Module的类存在，该类负责实现预测逻辑，并使用moduleinfo填写基本信息。当使用hub.Module(name="senta_test")加载Module时，PaddleHub会自动创建SentaTest的对象并返回。
 ```python
@@ -91,9 +91,6 @@ class SentaTest(hub.Module):
     ...
 ```
 #### step 3_3. 执行必要的初始化
-执行类的初始化不能使用默认的__init__接口，而是应该重载实现_initialize接口
-
-对象默认内置了directory属性，可以直接获取到Module所在路径
 ```python
 def _initialize(self):
     # add arg parser
@@ -109,6 +106,7 @@ def _initialize(self):
     vocab_path = os.path.join(self.directory, "vocab.list")
     self.vocab = load_vocab(vocab_path)
 ```
+`注意`：执行类的初始化不能使用默认的__init__接口，而是应该重载实现_initialize接口。对象默认内置了directory属性，可以直接获取到Module所在路径
 #### step 3_4. 完善预测逻辑
 ```python
 def sentiment_classify(self, texts):
