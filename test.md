@@ -1,1 +1,1 @@
-$P^{t^\prime}_{G×G}(x, y)=\frac{1}{S(x, y)} \sum_{(h, w)\inS(x, y)}}F(H, W)$
+$P^{t^\prime}_{G×G}(x, y)$ =\frac{1}{S(x, y)} \sum_{(h, w)\inS(x, y)}}F(H, W)$
