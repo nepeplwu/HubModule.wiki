@@ -1,5 +1,2 @@
- $P^{t^\prime}_{G×G}(x,y)=\frac{1}{|S(x,y)|} \sum_{(h,w) \in S(x,y)} F(h,w)$
-
- $P^{t^\prime}_{G×G} (x,y)=\frac{1}{|S(x,y)|} \sum_{(h,w) \in S(x,y)} F(h,w)$
-
-$$P_{G×G}^{t^\prime} (x,y)=\frac{1}{|S(x,y)|} \sum_{(h,w) \in S(x,y)} F(h,w) \qquad (1)$$
+$$F_s^t=F_{s-2}^t+\sum_{0≤t0≤t } F_{s-2}^t F_context^{t^\prime}
+= $$
