@@ -1,1 +1,1 @@
-$$F_s^t=F_{s-2}^t+\sum_{0≤t^\prime≤t} F_{s-2}^t F_{context}^{t^\prime} = F_{s-2}^t + \sum_{0≤t^\prime≤t}(F_{s-2}^t F_{s-1}^{t^\prime} + \sum_{G \in \{1,3 ,5,7\})$$
+$$F_s^t=F_{s-2}^t+\sum_{0≤t^\prime≤t} F_{s-2}^t F_{context}^{t^\prime} = F_{s-2}^t + \sum_{0≤t^\prime≤t}(F_{s-2}^t F_{s-1}^{t^\prime} + \sum_{G \in {1,3 ,5,7}})$$
