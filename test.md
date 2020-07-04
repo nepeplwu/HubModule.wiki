@@ -1,3 +1,3 @@
-$$y_{ij} = \brace{x} $$
+$$y_{ij} = \brace_{x} $$
 
 $$ \brace{abc} $$
