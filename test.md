@@ -1,3 +1,3 @@
-$$y_{ij} = f_{ks}( \brace{x} ) $$
+$$y_{ij} = \brace{x} $$
 
 $$ \brace{abc} $$
