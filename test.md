@@ -1,7 +1,7 @@
-$\cal{j}$
-$\rm{j}$
-$\it{j}$
-$\sl{j}$
-$\bf{j}$
-$\mit{j}$
-$\sc{j}$
+$\cal{l}$
+$\rm{l}$
+$\it{l}$
+$\sl{l}$
+$\bf{l}$
+$\mit{l}$
+$\sc{l}$
