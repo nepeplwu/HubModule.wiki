@@ -1,1 +1,1 @@
-$l(x; \theta) = \sum_{ij} l^{\prime} (xij ; \theta)$
+$l(x; \theta) = \sum_{ij} l^{\prime} (x_{ij} ; \theta)$
