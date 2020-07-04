@@ -1,1 +1,1 @@
-$color{silver}{text}$
+$\color{silver}{text}$
