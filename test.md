@@ -1,4 +1,4 @@
-$\cdot$
+$\ast$
 
 $\times$
 
