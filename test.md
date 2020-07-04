@@ -1,3 +1,3 @@
 $$f_{ks} \cdot g_{k^{\prime}s^{\prime}} = (f \cdot g)_{k^{\prime} + (k - 1)_{s^{\prime}}}$$
 
-$$a_{b_{c_d}}$$
+$$k^{\prime} + (k - 1)_{s^{\prime}$$
