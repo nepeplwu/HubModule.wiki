@@ -1,1 +1,5 @@
-$\dot$
+$\cdot$
+
+$\times$
+
+$\odot$
